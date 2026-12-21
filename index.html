@@ -16,7 +16,9 @@
       color: #333333;
       padding-bottom: 40px;
     }
-    .header-bar {
+
+    /* ================= VISTA WEB (MÓVIL / VERIFICACIÓN) ================= */
+    .screen-view .header-bar {
       background-color: #1f3a52;
       color: #ffffff;
       padding: 10px 15px;
@@ -25,7 +27,7 @@
       justify-content: space-between;
       box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     }
-    .header-bar .title {
+    .screen-view .header-bar .title {
       font-weight: bold;
       font-size: 15px;
       letter-spacing: 0.5px;
@@ -121,6 +123,21 @@
       text-align: center;
       width: 32px;
     }
+    .print-btn {
+      width: 100%;
+      background-color: #1f3a52;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+    .print-btn:hover {
+      background-color: #162a3c;
+    }
     .footer {
       margin-top: 25px;
       text-align: center;
@@ -135,158 +152,458 @@
       letter-spacing: 1px;
       margin-bottom: 4px;
     }
+
+    /* ================= VISTA DE IMPRESIÓN (FORMATO FUEC) ================= */
+    .print-document {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: letter portrait;
+        margin: 10mm;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+        padding: 0;
+        font-size: 10px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .screen-view {
+        display: none !important;
+      }
+      .print-document {
+        display: block !important;
+        width: 100%;
+      }
+      .print-page {
+        page-break-after: always;
+        break-after: page;
+      }
+      .print-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .fuec-sheet {
+        border: 1.5px solid #000000;
+        padding: 8px;
+      }
+      .fuec-top-banner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1.5px solid #000000;
+        padding-bottom: 6px;
+        margin-bottom: 6px;
+        font-weight: bold;
+      }
+      .fuec-heading {
+        text-align: center;
+        font-size: 11px;
+        font-weight: bold;
+        line-height: 1.35;
+        margin-bottom: 6px;
+      }
+      .fuec-number {
+        text-align: center;
+        font-size: 13px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        margin-bottom: 8px;
+      }
+      .fuec-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 6px;
+        font-size: 9.5px;
+      }
+      .fuec-table th, .fuec-table td {
+        border: 1px solid #000000;
+        padding: 4px 6px;
+        vertical-align: top;
+      }
+      .fuec-table th {
+        background-color: #efefef;
+        text-align: left;
+        width: 28%;
+      }
+      .fuec-subgrid {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 6px;
+        font-size: 9.5px;
+      }
+      .fuec-subgrid th, .fuec-subgrid td {
+        border: 1px solid #000000;
+        padding: 4px;
+        text-align: center;
+      }
+      .fuec-subgrid th {
+        background-color: #efefef;
+      }
+      .fuec-sign-box {
+        border: 1px solid #000000;
+        padding: 8px;
+        margin-top: 8px;
+        font-size: 9px;
+        line-height: 1.4;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+      .fuec-qr-box {
+        flex: 0 0 auto;
+        text-align: center;
+      }
+      .fuec-qr-box img {
+        width: 104px;
+        height: 104px;
+        display: block;
+        border: 1px solid #000000;
+      }
+      .fuec-qr-caption {
+        font-size: 7.5px;
+        margin-top: 2px;
+      }
+      .fuec-qr-page2 {
+        margin-top: 16px;
+        text-align: center;
+      }
+      .fuec-qr-page2 img {
+        width: 120px;
+        height: 120px;
+        display: inline-block;
+        border: 1px solid #000000;
+      }
+      .fuec-meta {
+        margin-top: 6px;
+        font-size: 8.5px;
+        display: flex;
+        justify-content: space-between;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <!-- Barra de Encabezado -->
-  <div class="header-bar">
-    <div style="width: 35px; display: flex; align-items: center;">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
-        <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
-      </svg>
+  <!-- ================= PANTALLA NORMAL (MÓVIL / WEB) ================= -->
+  <div class="screen-view">
+    <div class="header-bar">
+      <div style="width: 35px; display: flex; align-items: center;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+          <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+        </svg>
+      </div>
+      <div class="title">MOVILTRACK FUEC</div>
+      <div style="width: 35px; text-align: right;">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="white">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+        </svg>
+      </div>
     </div>
-    <div class="title">MOVILTRACK FUEC</div>
-    <div style="width: 35px; text-align: right;">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="white">
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
-      </svg>
+
+    <div class="container">
+      <div class="verify-badge">
+        <svg viewBox="0 0 72 72">
+          <circle cx="36" cy="36" r="34" fill="#28a745"/>
+          <circle cx="36" cy="36" r="30" fill="none" stroke="#ffffff" stroke-width="2"/>
+          <path d="M22 36 l10 10 l18 -18" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="title-verification">VERIFICACION ONLINE &quot;FUEC&quot;</div>
+      <div class="expedicion">
+        EXPEDIDO el:<br>
+        21 de Dic del 2026, Hora 08:30:00
+      </div>
+
+      <div class="fuec-code-container">
+        <span class="prefix">#</span>
+        <span class="code-box" title="Direccion Territorial">425</span>
+        <span class="code-box" title="Res. Habilitación Empresa">0918</span>
+        <span class="code-box" title="Año Habilitación">18</span>
+        <span class="code-box" title="Año que se Expide el Extracto">2026</span>
+        <span class="code-box" title="Numero Contrato">4879</span>
+        <span class="code-box" title="Numero Consecutivo Extracto Contrato">8591</span>
+      </div>
+
+      <button type="button" class="print-btn" onclick="window.print()">Imprimir FUEC</button>
+
+      <div class="card">
+        <b>RAZON SOCIAL:</b><br>
+        <span>OPTIMUN COLOMBIA SAS</span><br><br>
+        <b>NIT:</b><br>
+        <span>901532831</span><br><br>
+        <b>CONTRATO:</b> 4879<br><br>
+        <b>Contratante:</b><br>
+        Maria Luisa Murillo Hurtado<br>
+        <b>Nit:</b><br>
+        26327963<br><br>
+        <b>Objeto Contrato:</b><br>
+        Transporte de personal<br><br>
+        <b>RECORRIDO:</b><br>
+        CARTAGO ~ ISTMINA Y VICEVERSA<br>
+        'Cartago - Istmina y viceversa'<br><br>
+        <b>CONSORCIO / U.TEMP CON:</b><br><br>
+        <b>VIGENCIA CONTRATO:</b><br>
+        <b>Inicia:</b> &nbsp;&nbsp;&nbsp; 2026/12/21<br>
+        <b>Termina:</b> 2026/12/21
+      </div>
+
+      <div class="card">
+        <b>CARACTERISTICA VEHICULO:</b><br>
+        <b>Placa:</b> &nbsp;&nbsp; PXK487<br>
+        <b>Modelo:</b> 2026<br>
+        <b>Marca:</b> &nbsp;&nbsp;KYC<br>
+        <b>Clase:</b> &nbsp;&nbsp;&nbsp;Camioneta<br>
+        <b>No. Interno:</b> <span class="highlight-blue">005245</span><br>
+        <b>Tjta Operación:</b> <span class="highlight-blue">533914</span>
+      </div>
+
+      <div class="card">
+        <b>CONDUCTORES:</b><br><br>
+        <b>Conductor 1:</b><br>
+        Luis Enrique Rentería Murillo<br>
+        <b>No. Cédula:</b> &nbsp; 1004010236<br>
+        <b>No.Licencia:</b>&nbsp;&nbsp;1004010236<br>
+        <b>Vigencia:</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2028-11-24
+      </div>
+
+      <div class="card">
+        <b>RESPONSABLE CONTRATO:</b><br>
+        <b>Nombre:</b><br>
+        Maria Luisa Murillo Hurtado<br>
+        <b>Cedula:</b> &nbsp;&nbsp; 26327963<br>
+        <b>Telefono:</b> 3117762336<br>
+        <b>Dir:</b> Calle 22 # 10-19
+      </div>
+
+      <div class="card">
+        <b>EMPRESA:</b><br>
+        OPTIMUN COLOMBIA SAS, Av cra 58 # 127-59 ofc 379<br>
+        Tels 3012120780-3012120780<br>
+        Email: optimun.servicioalcliente@gmail.com
+      </div>
+
+      <div class="card">
+        <b>USUARIOS DEL SERVICIO:</b>
+        <table class="users-table">
+          <thead>
+            <tr>
+              <th style="width: 20px; text-align: center;">#</th>
+              <th style="width: 105px;">Identificación</th>
+              <th>Nombre</th>
+              <th style="width: 30px;"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="text-align: center;">1</td>
+              <td>1004010236</td>
+              <td>Karla Daniela Pulgarin Murillo</td>
+              <td class="user-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#28a745">
+                  <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                </svg>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="footer">
+        <div class="footer-logo">TRASMOVIL TIC</div>
+        Todos los derechos reservados 2014-2022<br>
+        Trasmovil TIC
+      </div>
     </div>
   </div>
 
-  <div class="container">
+  <!-- ================= DOCUMENTO PARA IMPRIMIR (FORMATO FUEC) ================= -->
+  <div class="print-document">
+    <!-- PÁGINA 1: EXTRACTO DE CONTRATO -->
+    <div class="print-page fuec-sheet">
+      <div class="fuec-top-banner">
+        <span>Super Transporte</span>
+        <span>OPTIMUN</span>
+      </div>
 
-    <!-- Escudo / Icono de Verificación -->
-    <div class="verify-badge">
-      <svg viewBox="0 0 72 72">
-        <circle cx="36" cy="36" r="34" fill="#28a745"/>
-        <circle cx="36" cy="36" r="30" fill="none" stroke="#ffffff" stroke-width="2"/>
-        <path d="M22 36 l10 10 l18 -18" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+      <div class="fuec-heading">
+        FORMATO ÚNICO DEL EXTRACTO DE CONTRATO DEL SERVICIO PÚBLICO DE<br>
+        TRANSPORTE TERRESTRE AUTOMOTOR ESPECIAL
+      </div>
+
+      <div class="fuec-number">#425 0918 18 2026 4879 8591</div>
+
+      <table class="fuec-table">
+        <tr>
+          <th>RAZÓN SOCIAL EMPRESA TRANSP. ESPECIAL:</th>
+          <td>OPTIMUN COLOMBIA SAS</td>
+        </tr>
+        <tr>
+          <th>NIT:</th>
+          <td>901532831</td>
+        </tr>
+        <tr>
+          <th>CONTRATO No:</th>
+          <td>4879</td>
+        </tr>
+        <tr>
+          <th>CONTRATANTE:</th>
+          <td>Maria Luisa Murillo Hurtado</td>
+        </tr>
+        <tr>
+          <th>NIT/CC:</th>
+          <td>26.327.963</td>
+        </tr>
+        <tr>
+          <th>OBJETO DE CONTRATO:</th>
+          <td>Transporte de personal</td>
+        </tr>
+        <tr>
+          <th>ORIGEN - DESTINO:</th>
+          <td>CARTAGO ~ ISTMINA Y VICEVERSA</td>
+        </tr>
+        <tr>
+          <th>CONVENIO DE COLABORACIÓN:</th>
+          <td></td>
+        </tr>
+      </table>
+
+      <table class="fuec-subgrid">
+        <tr>
+          <th colspan="7">VIGENCIA DEL CONTRATO</th>
+        </tr>
+        <tr>
+          <th colspan="3">FECHA INICIAL</th>
+          <th colspan="3">FECHA VENCIMIENTO</th>
+          <th>CÓDIGO</th>
+        </tr>
+        <tr>
+          <th>DÍA</th>
+          <th>MES</th>
+          <th>AÑO</th>
+          <th>DÍA</th>
+          <th>MES</th>
+          <th>AÑO</th>
+          <td rowspan="2">06</td>
+        </tr>
+        <tr>
+          <td>21</td>
+          <td>12</td>
+          <td>2026</td>
+          <td>21</td>
+          <td>12</td>
+          <td>2026</td>
+        </tr>
+      </table>
+
+      <table class="fuec-subgrid">
+        <tr>
+          <th colspan="4">CARACTERÍSTICAS DEL VEHÍCULO</th>
+        </tr>
+        <tr>
+          <th>PLACA</th>
+          <th>MODELO</th>
+          <th>MARCA</th>
+          <th>CLASE</th>
+        </tr>
+        <tr>
+          <td>PXK487</td>
+          <td>2026</td>
+          <td>KYC</td>
+          <td>Camioneta</td>
+        </tr>
+        <tr>
+          <th colspan="2">NÚMERO INTERNO</th>
+          <th colspan="2">NÚMERO TARJETA OPERACIÓN</th>
+        </tr>
+        <tr>
+          <td colspan="2">005245</td>
+          <td colspan="2">533914</td>
+        </tr>
+      </table>
+
+      <table class="fuec-table">
+        <tr>
+          <th>Conductor 1</th>
+          <td>
+            <b>Nombres y Apellidos:</b> Luis Enrique Rentería Murillo<br>
+            <b>No. Cédula:</b> 1004010236 &nbsp;|&nbsp;
+            <b>No. Licencia:</b> 1004010236 &nbsp;|&nbsp;
+            <b>Vigencia:</b> 2028-11-24
+          </td>
+        </tr>
+        <tr>
+          <th>Responsable del Contratante</th>
+          <td>
+            <b>Nombres y Apellidos:</b> Maria Luisa Murillo Hurtado<br>
+            <b>No. Cédula:</b> 26327963 &nbsp;|&nbsp;
+            <b>Teléfono:</b> 3117762336 &nbsp;|&nbsp;
+            <b>Dirección:</b> Calle 22 # 10-19
+          </td>
+        </tr>
+      </table>
+
+      <div class="fuec-sign-box">
+        <div>
+          <b>EMPRESA:</b> OPTIMUN COLOMBIA SAS, Av cra 58 # 127-59 ofc 379 &nbsp;|&nbsp;
+          Tels: 3012120780-3012120780 &nbsp;|&nbsp;
+          Email: optimun.servicioalcliente@gmail.com<br>
+          <b>Extracto válido hasta:</b> 2026-12-21 &nbsp;|&nbsp;
+          <b>Expedido el:</b> 2026-12-21 a las 08:30<br><br>
+          <b>Optimun</b> — Firma Digital Ley 527 de 1999, Decreto 2364 de 2012
+        </div>
+        <div class="fuec-qr-box">
+          <img src="./qr-fuec.png" alt="QR FUEC">
+          <div class="fuec-qr-caption">Verificación QR</div>
+        </div>
+      </div>
+
+      <div class="fuec-meta">
+        <span>https://optimun.trackmovil.com/js/</span>
+        <span>Page 1 of 2</span>
+      </div>
     </div>
 
-    <div class="title-verification">VERIFICACION ONLINE &quot;FUEC&quot;</div>
-    <div class="expedicion">
-      EXPEDIDO el:<br>
-      06 de Dic del 2026, Hora 08:30:00
-    </div>
+    <!-- PÁGINA 2: USUARIOS DEL SERVICIO -->
+    <div class="print-page fuec-sheet">
+      <div class="fuec-heading">
+        USUARIOS DEL SERVICIO<br>
+        USUARIOS REGISTRADOS EN EL CONTRATO No. 4879<br>
+        EXTRACTO DE CONTRATO No: #425 0918 18 2026 4879 8591
+      </div>
 
-    <!-- Código Desglosado FUEC -->
-    <div class="fuec-code-container">
-      <span class="prefix">#</span>
-      <span class="code-box" title="Direccion Territorial">425</span>
-      <span class="code-box" title="Res. Habilitación Empresa">0918</span>
-      <span class="code-box" title="Año Habilitación">18</span>
-      <span class="code-box" title="Año que se Expide el Extracto">2026</span>
-      <span class="code-box" title="Numero Contrato">4879</span>
-      <span class="code-box" title="Numero Consecutivo Extracto Contrato">8591</span>
-    </div>
-
-    <!-- Contrato y Empresa -->
-    <div class="card">
-      <b>RAZON SOCIAL:</b><br>
-      <span>OPTIMUN COLOMBIA SAS</span><br><br>
-      <b>NIT:</b><br>
-      <span>901532831</span><br><br>
-      <b>CONTRATO:</b> 4879<br><br>
-      <b>Contratante:</b><br>
-      Maria Luisa Murillo Hurtado<br>
-      <b>Nit:</b><br>
-      26327963<br><br>
-      <b>Objeto Contrato:</b><br>
-      Transporte de personal<br><br>
-      <b>RECORRIDO:</b><br>
-      ISTMINA ~ TADÓ Y VICEVERSA<br>
-      'Istmina - Tadó y viceversa'<br><br>
-      <b>CONSORCIO / U.TEMP CON:</b><br><br>
-      <b>VIGENCIA CONTRATO:</b><br>
-      <b>Inicia:</b> &nbsp;&nbsp;&nbsp; 2026/12/06<br>
-      <b>Termina:</b> 2026/12/06
-    </div>
-
-    <!-- Vehículo -->
-    <div class="card">
-      <b>CARACTERISTICA VEHICULO:</b><br>
-      <b>Placa:</b> &nbsp;&nbsp; PXK487<br>
-      <b>Modelo:</b> 2026<br>
-      <b>Marca:</b> &nbsp;&nbsp;KYC<br>
-      <b>Clase:</b> &nbsp;&nbsp;&nbsp;Camioneta<br>
-      <b>No. Interno:</b> <span class="highlight-blue">005245</span><br>
-      <b>Tjta Operación:</b> <span class="highlight-blue">533914</span>
-    </div>
-
-    <!-- Conductores -->
-    <div class="card">
-      <b>CONDUCTORES:</b><br><br>
-      <b>Conductor 1:</b><br>
-      LUIS ENRIQUE RENTERIA MURILLO<br>
-      <b>No. Cédula:</b> &nbsp; 1004010236<br>
-      <b>No.Licencia:</b>&nbsp;&nbsp;1004010236<br>
-      <b>Vigencia:</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2028-11-24
-    </div>
-
-    <!-- Responsable Contrato -->
-    <div class="card">
-      <b>RESPONSABLE CONTRATO:</b><br>
-      <b>Nombre:</b><br>
-      Maria Luisa Murillo Hurtado<br>
-      <b>Cedula:</b> &nbsp;&nbsp; 26327963<br>
-      <b>Telefono:</b> 3117762336<br>
-      <b>Dir:</b> Calle 22 # 10-19
-    </div>
-
-    <!-- Empresa -->
-    <div class="card">
-      <b>EMPRESA:</b><br>
-      OPTIMUN COLOMBIA SAS, Av cra 58 # 127-59 ofc 379<br>
-      Tels 3012120780-3012120780<br>
-      Email: optimun.servicioalcliente@gmail.com
-    </div>
-
-    <!-- Usuarios del Servicio -->
-    <div class="card">
-      <b>USUARIOS DEL SERVICIO:</b>
-      <table class="users-table">
+      <table class="fuec-subgrid">
         <thead>
           <tr>
-            <th style="width: 20px; text-align: center;">#</th>
-            <th style="width: 105px;">Identificación</th>
-            <th>Nombre</th>
-            <th style="width: 30px;"></th>
+            <th style="width: 12%;">ITEM</th>
+            <th style="width: 28%;">CÉDULA</th>
+            <th style="width: 60%;">NOMBRE</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td style="text-align: center;">1</td>
-            <td>26327963</td>
-            <td>Maria Luisa Murillo Hurtado</td>
-            <td class="user-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="#28a745">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-              </svg>
-            </td>
-          </tr>
-          <tr>
-            <td style="text-align: center;">2</td>
-            <td>1004010246</td>
-            <td>Karen Adriana Ruiz Murillo</td>
-            <td class="user-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="#28a745">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-              </svg>
-            </td>
+            <td>1</td>
+            <td>1.004.010.236</td>
+            <td style="text-align: left; padding-left: 8px;">Karla Daniela Pulgarin Murillo</td>
           </tr>
         </tbody>
       </table>
-    </div>
 
-    <!-- Pie de Página -->
-    <div class="footer">
-      <div class="footer-logo">TRASMOVIL TIC</div>
-      Todos los derechos reservados 2014-2022<br>
-      Trasmovil TIC
-    </div>
+      <div class="fuec-qr-page2">
+        <img src="./qr-fuec.png" alt="QR FUEC">
+        <div class="fuec-qr-caption">https://lerenteria22.github.io/consulta-fuec/</div>
+      </div>
 
+      <div class="fuec-meta">
+        <span>Código: 06</span>
+        <span>Page 2 of 2</span>
+      </div>
+    </div>
   </div>
 
 </body>
