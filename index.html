@@ -5,314 +5,65 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VERIFICACION ONLINE FUEC</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: Arial, Helvetica, sans-serif;
-    }
-    body {
-      background-color: #f2f2f2;
-      color: #333333;
-      padding-bottom: 40px;
-    }
-
-    /* ================= VISTA WEB (MÓVIL / VERIFICACIÓN) ================= */
-    .screen-view .header-bar {
-      background-color: #1f3a52;
-      color: #ffffff;
-      padding: 10px 15px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    }
-    .screen-view .header-bar .title {
-      font-weight: bold;
-      font-size: 15px;
-      letter-spacing: 0.5px;
-      text-align: center;
-      flex-grow: 1;
-    }
-    .container {
-      max-width: 460px;
-      margin: 0 auto;
-      padding: 15px;
-      text-align: center;
-    }
-    .verify-badge {
-      margin: 15px 0 10px 0;
-    }
-    .verify-badge svg {
-      width: 75px;
-      height: 75px;
-    }
-    .title-verification {
-      font-size: 15px;
-      font-weight: bold;
-      color: #222222;
-      margin-bottom: 4px;
-    }
-    .expedicion {
-      font-size: 12.5px;
-      color: #555555;
-      line-height: 1.4;
-      margin-bottom: 12px;
-    }
-    .fuec-code-container {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 3px;
-      font-weight: bold;
-      font-size: 13px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-    .fuec-code-container .prefix {
-      color: #000;
-      font-size: 14px;
-      margin-right: 2px;
-    }
-    .code-box {
-      border: 1px solid #999;
-      background: #ffffff;
-      padding: 3px 6px;
-      border-radius: 3px;
-      color: #111;
-      font-size: 12px;
-    }
-    .card {
-      background: #ffffff;
-      border: 1px solid #d3dbe2;
-      border-radius: 4px;
-      padding: 14px;
-      margin-bottom: 14px;
-      text-align: left;
-      font-size: 13px;
-      line-height: 1.5;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-    }
-    .card b {
-      color: #111111;
-    }
-    .highlight-blue {
-      color: #0033cc;
-      font-weight: bold;
-    }
-    .users-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-      font-size: 12px;
-    }
-    .users-table th, .users-table td {
-      border-bottom: 1px solid #eaeaea;
-      padding: 7px 4px;
-      text-align: left;
-    }
-    .users-table th {
-      background-color: #f7f9fa;
-      font-weight: bold;
-      color: #444;
-    }
-    .users-table tr:last-child td {
-      border-bottom: none;
-    }
-    .user-icon {
-      text-align: center;
-      width: 32px;
-    }
-    .print-btn {
-      width: 100%;
-      background-color: #1f3a52;
-      color: #ffffff;
-      border: none;
-      border-radius: 4px;
-      padding: 12px 16px;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-      margin-bottom: 14px;
-    }
-    .print-btn:hover {
-      background-color: #162a3c;
-    }
-    .footer {
-      margin-top: 25px;
-      text-align: center;
-      font-size: 11px;
-      color: #777777;
-      line-height: 1.6;
-    }
-    .footer-logo {
-      font-weight: bold;
-      font-size: 16px;
-      color: #1f3a52;
-      letter-spacing: 1px;
-      margin-bottom: 4px;
-    }
-
-    /* ================= VISTA DE IMPRESIÓN (FORMATO FUEC) ================= */
-    .print-document {
-      display: none;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+    body { background-color: #f2f2f2; color: #333333; padding-bottom: 40px; }
+    .screen-view .header-bar { background-color: #1f3a52; color: #ffffff; padding: 10px 15px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .screen-view .header-bar .title { font-weight: bold; font-size: 15px; letter-spacing: 0.5px; text-align: center; flex-grow: 1; }
+    .container { max-width: 460px; margin: 0 auto; padding: 15px; text-align: center; }
+    .verify-badge { margin: 15px 0 10px 0; }
+    .verify-badge svg { width: 75px; height: 75px; }
+    .title-verification { font-size: 15px; font-weight: bold; color: #222222; margin-bottom: 4px; }
+    .expedicion { font-size: 12.5px; color: #555555; line-height: 1.4; margin-bottom: 12px; }
+    .fuec-code-container { display: flex; justify-content: center; align-items: center; gap: 3px; font-weight: bold; font-size: 13px; margin-bottom: 18px; flex-wrap: wrap; }
+    .fuec-code-container .prefix { color: #000; font-size: 14px; margin-right: 2px; }
+    .code-box { border: 1px solid #999; background: #ffffff; padding: 3px 6px; border-radius: 3px; color: #111; font-size: 12px; }
+    .card { background: #ffffff; border: 1px solid #d3dbe2; border-radius: 4px; padding: 14px; margin-bottom: 14px; text-align: left; font-size: 13px; line-height: 1.5; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .card b { color: #111111; }
+    .highlight-blue { color: #0033cc; font-weight: bold; }
+    .users-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12px; }
+    .users-table th, .users-table td { border-bottom: 1px solid #eaeaea; padding: 7px 4px; text-align: left; }
+    .users-table th { background-color: #f7f9fa; font-weight: bold; color: #444; }
+    .users-table tr:last-child td { border-bottom: none; }
+    .user-icon { text-align: center; width: 32px; }
+    .print-btn { width: 100%; background-color: #1f3a52; color: #ffffff; border: none; border-radius: 4px; padding: 12px 16px; font-size: 14px; font-weight: bold; cursor: pointer; margin-bottom: 14px; }
+    .print-btn:hover { background-color: #162a3c; }
+    .footer { margin-top: 25px; text-align: center; font-size: 11px; color: #777777; line-height: 1.6; }
+    .footer-logo { font-weight: bold; font-size: 16px; color: #1f3a52; letter-spacing: 1px; margin-bottom: 4px; }
+    .print-document { display: none; }
     @media print {
-      @page {
-        size: letter portrait;
-        margin: 10mm;
-      }
-      body {
-        background: #ffffff;
-        color: #000000;
-        padding: 0;
-        font-size: 10px;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      .screen-view {
-        display: none !important;
-      }
-      .print-document {
-        display: block !important;
-        width: 100%;
-      }
-      .print-page {
-        page-break-after: always;
-        break-after: page;
-      }
-      .print-page:last-child {
-        page-break-after: auto;
-        break-after: auto;
-      }
-      .fuec-sheet {
-        border: 1.5px solid #000000;
-        padding: 8px;
-      }
-      .fuec-top-banner {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        border-bottom: 1.5px solid #000000;
-        padding-bottom: 6px;
-        margin-bottom: 6px;
-        font-weight: bold;
-      }
-      .fuec-heading {
-        text-align: center;
-        font-size: 11px;
-        font-weight: bold;
-        line-height: 1.35;
-        margin-bottom: 6px;
-      }
-      .fuec-number {
-        text-align: center;
-        font-size: 13px;
-        font-weight: bold;
-        letter-spacing: 2px;
-        margin-bottom: 8px;
-      }
-      .fuec-table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-bottom: 6px;
-        font-size: 9.5px;
-      }
-      .fuec-table th, .fuec-table td {
-        border: 1px solid #000000;
-        padding: 4px 6px;
-        vertical-align: top;
-      }
-      .fuec-table th {
-        background-color: #efefef;
-        text-align: left;
-        width: 28%;
-      }
-      .fuec-subgrid {
-        width: 100%;
-        border-collapse: collapse;
-        margin-bottom: 6px;
-        font-size: 9.5px;
-      }
-      .fuec-subgrid th, .fuec-subgrid td {
-        border: 1px solid #000000;
-        padding: 4px;
-        text-align: center;
-      }
-      .fuec-subgrid th {
-        background-color: #efefef;
-      }
-      .fuec-sign-box {
-        border: 1px solid #000000;
-        padding: 8px;
-        margin-top: 8px;
-        font-size: 9px;
-        line-height: 1.4;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px;
-      }
-      .fuec-qr-box {
-        flex: 0 0 auto;
-        text-align: center;
-      }
-      .fuec-qr-frame {
-        width: 106px;
-        height: 106px;
-        border: 1px solid #000000;
-        background: #ffffff;
-        padding: 4px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .fuec-qr-frame svg {
-        width: 100%;
-        height: 100%;
-        display: block;
-      }
-      .fuec-qr-caption {
-        font-size: 7.5px;
-        margin-top: 2px;
-      }
-      .fuec-qr-page2 {
-        margin-top: 16px;
-        text-align: center;
-      }
-      .fuec-qr-page2 .fuec-qr-frame {
-        width: 130px;
-        height: 130px;
-        margin: 0 auto;
-      }
-      .fuec-meta {
-        margin-top: 6px;
-        font-size: 8.5px;
-        display: flex;
-        justify-content: space-between;
-      }
+      @page { size: letter portrait; margin: 6mm; }
+      body { background: #ffffff; color: #000000; padding: 0; font-size: 9px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .screen-view { display: none !important; }
+      .print-document { display: block !important; width: 100%; }
+      .print-page { page-break-after: always; break-after: page; page-break-inside: avoid; break-inside: avoid; }
+      .print-page:last-child { page-break-after: auto; break-after: auto; }
+      .fuec-sheet { border: 1.5px solid #000000; padding: 6px; }
+      .fuec-top-banner { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid #000000; padding-bottom: 4px; margin-bottom: 4px; font-weight: bold; }
+      .fuec-heading { text-align: center; font-size: 10px; font-weight: bold; line-height: 1.25; margin-bottom: 4px; }
+      .fuec-number { text-align: center; font-size: 12px; font-weight: bold; letter-spacing: 1.5px; margin-bottom: 6px; }
+      .fuec-table { width: 100%; border-collapse: collapse; margin-bottom: 4px; font-size: 8.8px; }
+      .fuec-table th, .fuec-table td { border: 1px solid #000000; padding: 3px 5px; vertical-align: top; }
+      .fuec-table th { background-color: #efefef; text-align: left; width: 30%; }
+      .fuec-subgrid { width: 100%; border-collapse: collapse; margin-bottom: 4px; font-size: 8.8px; }
+      .fuec-subgrid th, .fuec-subgrid td { border: 1px solid #000000; padding: 3px; text-align: center; }
+      .fuec-subgrid th { background-color: #efefef; }
+      .fuec-sign-box { border: 1px solid #000000; padding: 6px; margin-top: 5px; font-size: 8.4px; line-height: 1.3; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+      .fuec-qr-box { flex: 0 0 auto; text-align: center; }
+      .fuec-qr-img { width: 96px; height: 96px; border: 1px solid #000000; background: #ffffff; padding: 2px; display: block; }
+      .fuec-qr-caption { font-size: 7.2px; margin-top: 2px; }
+      .fuec-qr-page2 { margin-top: 14px; text-align: center; }
+      .fuec-qr-page2 .fuec-qr-img { width: 124px; height: 124px; margin: 0 auto; }
+      .fuec-meta { margin-top: 4px; font-size: 8px; display: flex; justify-content: space-between; }
     }
   </style>
 </head>
 <body>
-
-  <!-- ================= PANTALLA NORMAL (MÓVIL / WEB) ================= -->
   <div class="screen-view">
     <div class="header-bar">
-      <div style="width: 35px; display: flex; align-items: center;">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
-          <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
-        </svg>
-      </div>
+      <div style="width:35px;"></div>
       <div class="title">MOVILTRACK FUEC</div>
-      <div style="width: 35px; text-align: right;">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="white">
-          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
-        </svg>
-      </div>
+      <div style="width:35px;"></div>
     </div>
-
     <div class="container">
       <div class="verify-badge">
         <svg viewBox="0 0 72 72">
@@ -321,302 +72,131 @@
           <path d="M22 36 l10 10 l18 -18" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
-
       <div class="title-verification">VERIFICACION ONLINE &quot;FUEC&quot;</div>
-      <div class="expedicion">
-        EXPEDIDO el:<br>
-        21 de Dic del 2026, Hora 08:30:00
-      </div>
-
+      <div class="expedicion">EXPEDIDO el:<br>22 de Dic del 2026, Hora 19:02:00</div>
       <div class="fuec-code-container">
         <span class="prefix">#</span>
-        <span class="code-box" title="Direccion Territorial">425</span>
-        <span class="code-box" title="Res. Habilitación Empresa">0918</span>
-        <span class="code-box" title="Año Habilitación">18</span>
-        <span class="code-box" title="Año que se Expide el Extracto">2026</span>
-        <span class="code-box" title="Numero Contrato">4879</span>
-        <span class="code-box" title="Numero Consecutivo Extracto Contrato">8591</span>
+        <span class="code-box">425</span><span class="code-box">0918</span><span class="code-box">18</span>
+        <span class="code-box">2026</span><span class="code-box">4879</span><span class="code-box">8591</span>
       </div>
-
       <button type="button" class="print-btn" onclick="window.print()">Imprimir FUEC</button>
-
       <div class="card">
-        <b>RAZON SOCIAL:</b><br>
-        <span>OPTIMUN COLOMBIA SAS</span><br><br>
-        <b>NIT:</b><br>
-        <span>901532831</span><br><br>
+        <b>RAZON SOCIAL:</b><br><span>OPTIMUN COLOMBIA SAS</span><br><br>
+        <b>NIT:</b><br><span>901532831</span><br><br>
         <b>CONTRATO:</b> 4879<br><br>
-        <b>Contratante:</b><br>
-        Maria Luisa Murillo Hurtado<br>
-        <b>Nit:</b><br>
-        26327963<br><br>
-        <b>Objeto Contrato:</b><br>
-        Transporte de personal<br><br>
-        <b>RECORRIDO:</b><br>
-        CARTAGO ~ ISTMINA Y VICEVERSA<br>
-        'Cartago - Istmina y viceversa'<br><br>
-        <b>CONSORCIO / U.TEMP CON:</b><br><br>
-        <b>VIGENCIA CONTRATO:</b><br>
-        <b>Inicia:</b> &nbsp;&nbsp;&nbsp; 2026/12/21<br>
-        <b>Termina:</b> 2026/12/21
+        <b>Contratante:</b><br>Jessica Milena Arboleda Martínez<br>
+        <b>Nit:</b><br>35696530<br><br>
+        <b>Objeto Contrato:</b><br>Transporte de personal<br><br>
+        <b>RECORRIDO:</b><br>ISTMINA ~ ALCALÁ Y VICEVERSA<br><br>
+        <b>VIGENCIA CONTRATO:</b><br><b>Inicia:</b> 2026/12/23<br><b>Termina:</b> 2026/12/27
       </div>
-
       <div class="card">
         <b>CARACTERISTICA VEHICULO:</b><br>
-        <b>Placa:</b> &nbsp;&nbsp; PXK487<br>
-        <b>Modelo:</b> 2026<br>
-        <b>Marca:</b> &nbsp;&nbsp;KYC<br>
-        <b>Clase:</b> &nbsp;&nbsp;&nbsp;Camioneta<br>
+        <b>Placa:</b> PXK487<br><b>Modelo:</b> 2026<br><b>Marca:</b> KYC<br><b>Clase:</b> Camioneta<br>
         <b>No. Interno:</b> <span class="highlight-blue">005245</span><br>
         <b>Tjta Operación:</b> <span class="highlight-blue">533914</span>
       </div>
-
       <div class="card">
         <b>CONDUCTORES:</b><br><br>
-        <b>Conductor 1:</b><br>
-        Luis Enrique Rentería Murillo<br>
-        <b>No. Cédula:</b> &nbsp; 1004010236<br>
-        <b>No.Licencia:</b>&nbsp;&nbsp;1004010236<br>
-        <b>Vigencia:</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2028-11-24
+        <b>Conductor 1:</b><br>Luis Enrique Rentería Murillo<br>
+        <b>No. Cédula:</b> 1004010236<br><b>No.Licencia:</b> 1004010236<br><b>Vigencia:</b> 2028-11-24
       </div>
-
       <div class="card">
         <b>RESPONSABLE CONTRATO:</b><br>
-        <b>Nombre:</b><br>
-        Maria Luisa Murillo Hurtado<br>
-        <b>Cedula:</b> &nbsp;&nbsp; 26327963<br>
-        <b>Telefono:</b> 3117762336<br>
-        <b>Dir:</b> Calle 22 # 10-19
+        <b>Nombre:</b><br>Jessica Milena Arboleda Martínez<br>
+        <b>Cedula:</b> 35696530<br><b>Telefono:</b> 3117762336<br><b>Dir:</b> Calle 22 # 10-19
       </div>
-
       <div class="card">
         <b>EMPRESA:</b><br>
         OPTIMUN COLOMBIA SAS, Av cra 58 # 127-59 ofc 379<br>
         Tels 3012120780-3012120780<br>
         Email: optimun.servicioalcliente@gmail.com
       </div>
-
       <div class="card">
         <b>USUARIOS DEL SERVICIO:</b>
         <table class="users-table">
-          <thead>
-            <tr>
-              <th style="width: 20px; text-align: center;">#</th>
-              <th style="width: 105px;">Identificación</th>
-              <th>Nombre</th>
-              <th style="width: 30px;"></th>
-            </tr>
-          </thead>
+          <thead><tr><th style="width:20px;text-align:center;">#</th><th style="width:105px;">Identificación</th><th>Nombre</th><th style="width:30px;"></th></tr></thead>
           <tbody>
-            <tr>
-              <td style="text-align: center;">1</td>
-              <td>1004010236</td>
-              <td>Karla Daniela Pulgarin Murillo</td>
-              <td class="user-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="#28a745">
-                  <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-                </svg>
-              </td>
-            </tr>
+            <tr><td style="text-align:center;">1</td><td>4839661</td><td>José Moisés Arboleda Asprilla</td><td class="user-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="#28a745"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></td></tr>
+            <tr><td style="text-align:center;">2</td><td>26328029</td><td>Adela Martínez Cardona</td><td class="user-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="#28a745"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></td></tr>
+            <tr><td style="text-align:center;">3</td><td>35696530</td><td>Jessica Milena Arboleda Martínez</td><td class="user-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="#28a745"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></td></tr>
+            <tr><td style="text-align:center;">4</td><td>1076320195</td><td>Mery Aleida Arboleda Martínez</td><td class="user-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="#28a745"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></td></tr>
+            <tr><td style="text-align:center;">5</td><td>1016736820</td><td>Yostin José Serna Arboleda (TD)</td><td class="user-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="#28a745"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></td></tr>
+            <tr><td style="text-align:center;">6</td><td>1121720612</td><td>Ángel David Serna Arboleda (TD)</td><td class="user-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="#28a745"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></td></tr>
+            <tr><td style="text-align:center;">7</td><td>35697511</td><td>Gloria Patricia Arboleda Martínez</td><td class="user-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="#28a745"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></td></tr>
+            <tr><td style="text-align:center;">8</td><td>11708257</td><td>Ostin Yairsson Serna Rivas</td><td class="user-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="#28a745"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></td></tr>
           </tbody>
         </table>
       </div>
-
-      <div class="footer">
-        <div class="footer-logo">TRASMOVIL TIC</div>
-        Todos los derechos reservados 2014-2022<br>
-        Trasmovil TIC
-      </div>
+      <div class="footer"><div class="footer-logo">TRASMOVIL TIC</div>Todos los derechos reservados 2014-2022</div>
     </div>
   </div>
-
-  <!-- ================= DOCUMENTO PARA IMPRIMIR (FORMATO FUEC) ================= -->
   <div class="print-document">
-    <!-- PÁGINA 1: EXTRACTO DE CONTRATO -->
     <div class="print-page fuec-sheet">
-      <div class="fuec-top-banner">
-        <span>Super Transporte</span>
-        <span>OPTIMUN</span>
-      </div>
-
-      <div class="fuec-heading">
-        FORMATO ÚNICO DEL EXTRACTO DE CONTRATO DEL SERVICIO PÚBLICO DE<br>
-        TRANSPORTE TERRESTRE AUTOMOTOR ESPECIAL
-      </div>
-
+      <div class="fuec-top-banner"><span>Super Transporte</span><span>OPTIMUN</span></div>
+      <div class="fuec-heading">FORMATO ÚNICO DEL EXTRACTO DE CONTRATO DEL SERVICIO PÚBLICO DE<br>TRANSPORTE TERRESTRE AUTOMOTOR ESPECIAL</div>
       <div class="fuec-number">#425 0918 18 2026 4879 8591</div>
-
       <table class="fuec-table">
-        <tr>
-          <th>RAZÓN SOCIAL EMPRESA TRANSP. ESPECIAL:</th>
-          <td>OPTIMUN COLOMBIA SAS</td>
-        </tr>
-        <tr>
-          <th>NIT:</th>
-          <td>901532831</td>
-        </tr>
-        <tr>
-          <th>CONTRATO No:</th>
-          <td>4879</td>
-        </tr>
-        <tr>
-          <th>CONTRATANTE:</th>
-          <td>Maria Luisa Murillo Hurtado</td>
-        </tr>
-        <tr>
-          <th>NIT/CC:</th>
-          <td>26.327.963</td>
-        </tr>
-        <tr>
-          <th>OBJETO DE CONTRATO:</th>
-          <td>Transporte de personal</td>
-        </tr>
-        <tr>
-          <th>ORIGEN - DESTINO:</th>
-          <td>CARTAGO ~ ISTMINA Y VICEVERSA</td>
-        </tr>
-        <tr>
-          <th>CONVENIO DE COLABORACIÓN:</th>
-          <td></td>
-        </tr>
+        <tr><th>RAZÓN SOCIAL EMPRESA TRANSP. ESPECIAL:</th><td>OPTIMUN COLOMBIA SAS</td></tr>
+        <tr><th>NIT:</th><td>901532831</td></tr>
+        <tr><th>CONTRATO No:</th><td>4879</td></tr>
+        <tr><th>CONTRATANTE:</th><td>Jessica Milena Arboleda Martínez</td></tr>
+        <tr><th>NIT/CC:</th><td>35.696.530</td></tr>
+        <tr><th>OBJETO DE CONTRATO:</th><td>Transporte de personal</td></tr>
+        <tr><th>ORIGEN - DESTINO:</th><td>ISTMINA ~ ALCALÁ Y VICEVERSA</td></tr>
+        <tr><th>CONVENIO DE COLABORACIÓN:</th><td></td></tr>
       </table>
-
       <table class="fuec-subgrid">
-        <tr>
-          <th colspan="7">VIGENCIA DEL CONTRATO</th>
-        </tr>
-        <tr>
-          <th colspan="3">FECHA INICIAL</th>
-          <th colspan="3">FECHA VENCIMIENTO</th>
-          <th>CÓDIGO</th>
-        </tr>
-        <tr>
-          <th>DÍA</th>
-          <th>MES</th>
-          <th>AÑO</th>
-          <th>DÍA</th>
-          <th>MES</th>
-          <th>AÑO</th>
-          <td rowspan="2">06</td>
-        </tr>
-        <tr>
-          <td>21</td>
-          <td>12</td>
-          <td>2026</td>
-          <td>21</td>
-          <td>12</td>
-          <td>2026</td>
-        </tr>
+        <tr><th colspan="7">VIGENCIA DEL CONTRATO</th></tr>
+        <tr><th colspan="3">FECHA INICIAL</th><th colspan="3">FECHA VENCIMIENTO</th><th>CÓDIGO</th></tr>
+        <tr><th>DÍA</th><th>MES</th><th>AÑO</th><th>DÍA</th><th>MES</th><th>AÑO</th><td rowspan="2">06</td></tr>
+        <tr><td>23</td><td>12</td><td>2026</td><td>27</td><td>12</td><td>2026</td></tr>
       </table>
-
       <table class="fuec-subgrid">
-        <tr>
-          <th colspan="4">CARACTERÍSTICAS DEL VEHÍCULO</th>
-        </tr>
-        <tr>
-          <th>PLACA</th>
-          <th>MODELO</th>
-          <th>MARCA</th>
-          <th>CLASE</th>
-        </tr>
-        <tr>
-          <td>PXK487</td>
-          <td>2026</td>
-          <td>KYC</td>
-          <td>Camioneta</td>
-        </tr>
-        <tr>
-          <th colspan="2">NÚMERO INTERNO</th>
-          <th colspan="2">NÚMERO TARJETA OPERACIÓN</th>
-        </tr>
-        <tr>
-          <td colspan="2">005245</td>
-          <td colspan="2">533914</td>
-        </tr>
+        <tr><th colspan="4">CARACTERÍSTICAS DEL VEHÍCULO</th></tr>
+        <tr><th>PLACA</th><th>MODELO</th><th>MARCA</th><th>CLASE</th></tr>
+        <tr><td>PXK487</td><td>2026</td><td>KYC</td><td>Camioneta</td></tr>
+        <tr><th colspan="2">NÚMERO INTERNO</th><th colspan="2">NÚMERO TARJETA OPERACIÓN</th></tr>
+        <tr><td colspan="2">005245</td><td colspan="2">533914</td></tr>
       </table>
-
       <table class="fuec-table">
-        <tr>
-          <th>Conductor 1</th>
-          <td>
-            <b>Nombres y Apellidos:</b> Luis Enrique Rentería Murillo<br>
-            <b>No. Cédula:</b> 1004010236 &nbsp;|&nbsp;
-            <b>No. Licencia:</b> 1004010236 &nbsp;|&nbsp;
-            <b>Vigencia:</b> 2028-11-24
-          </td>
-        </tr>
-        <tr>
-          <th>Responsable del Contratante</th>
-          <td>
-            <b>Nombres y Apellidos:</b> Maria Luisa Murillo Hurtado<br>
-            <b>No. Cédula:</b> 26327963 &nbsp;|&nbsp;
-            <b>Teléfono:</b> 3117762336 &nbsp;|&nbsp;
-            <b>Dirección:</b> Calle 22 # 10-19
-          </td>
-        </tr>
+        <tr><th>Conductor 1</th><td><b>Nombres y Apellidos:</b> Luis Enrique Rentería Murillo<br><b>No. Cédula:</b> 1004010236 | <b>No. Licencia:</b> 1004010236 | <b>Vigencia:</b> 2028-11-24</td></tr>
+        <tr><th>Responsable del Contratante</th><td><b>Nombres y Apellidos:</b> Jessica Milena Arboleda Martínez<br><b>No. Cédula:</b> 35696530 | <b>Teléfono:</b> 3117762336 | <b>Dirección:</b> Calle 22 # 10-19</td></tr>
       </table>
-
       <div class="fuec-sign-box">
         <div>
-          <b>EMPRESA:</b> OPTIMUN COLOMBIA SAS, Av cra 58 # 127-59 ofc 379 &nbsp;|&nbsp;
-          Tels: 3012120780-3012120780 &nbsp;|&nbsp;
-          Email: optimun.servicioalcliente@gmail.com<br>
-          <b>Extracto válido hasta:</b> 2026-12-21 &nbsp;|&nbsp;
-          <b>Expedido el:</b> 2026-12-21 a las 08:30<br><br>
+          <b>EMPRESA:</b> OPTIMUN COLOMBIA SAS, Av cra 58 # 127-59 ofc 379 | Tels: 3012120780-3012120780 | Email: optimun.servicioalcliente@gmail.com<br>
+          <b>Extracto válido hasta:</b> 2026-12-27 | <b>Expedido el:</b> 2026-12-22 a las 19:02<br><br>
           <b>Optimun</b> — Firma Digital Ley 527 de 1999, Decreto 2364 de 2012
         </div>
         <div class="fuec-qr-box">
-          <div class="fuec-qr-frame">
-            <img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=https%3A%2F%2Flerenteria22.github.io%2Fconsulta-fuec%2F" alt="QR FUEC">
-          </div>
+          <img class="fuec-qr-img" src="./qr-fuec.png" alt="QR FUEC">
           <div class="fuec-qr-caption">Verificación QR</div>
         </div>
       </div>
-
-      <div class="fuec-meta">
-        <span>https://optimun.trackmovil.com/js/</span>
-        <span>Page 1 of 2</span>
-      </div>
+      <div class="fuec-meta"><span>https://lerenteria22.github.io/consulta-fuec/</span><span>Page 1 of 2</span></div>
     </div>
-
-    <!-- PÁGINA 2: USUARIOS DEL SERVICIO -->
     <div class="print-page fuec-sheet">
-      <div class="fuec-heading">
-        USUARIOS DEL SERVICIO<br>
-        USUARIOS REGISTRADOS EN EL CONTRATO No. 4879<br>
-        EXTRACTO DE CONTRATO No: #425 0918 18 2026 4879 8591
-      </div>
-
+      <div class="fuec-heading">USUARIOS DEL SERVICIO<br>USUARIOS REGISTRADOS EN EL CONTRATO No. 4879<br>EXTRACTO DE CONTRATO No: #425 0918 18 2026 4879 8591</div>
       <table class="fuec-subgrid">
-        <thead>
-          <tr>
-            <th style="width: 12%;">ITEM</th>
-            <th style="width: 28%;">CÉDULA</th>
-            <th style="width: 60%;">NOMBRE</th>
-          </tr>
-        </thead>
+        <thead><tr><th style="width:12%;">ITEM</th><th style="width:28%;">CÉDULA / TD</th><th style="width:60%;">NOMBRE</th></tr></thead>
         <tbody>
-          <tr>
-            <td>1</td>
-            <td>1.004.010.236</td>
-            <td style="text-align: left; padding-left: 8px;">Karla Daniela Pulgarin Murillo</td>
-          </tr>
+          <tr><td>1</td><td>4.839.661</td><td style="text-align:left;padding-left:8px;">José Moisés Arboleda Asprilla</td></tr>
+          <tr><td>2</td><td>26.328.029</td><td style="text-align:left;padding-left:8px;">Adela Martínez Cardona</td></tr>
+          <tr><td>3</td><td>35.696.530</td><td style="text-align:left;padding-left:8px;">Jessica Milena Arboleda Martínez</td></tr>
+          <tr><td>4</td><td>1.076.320.195</td><td style="text-align:left;padding-left:8px;">Mery Aleida Arboleda Martínez</td></tr>
+          <tr><td>5</td><td>1.016.736.820</td><td style="text-align:left;padding-left:8px;">Yostin José Serna Arboleda (TD)</td></tr>
+          <tr><td>6</td><td>1.121.720.612</td><td style="text-align:left;padding-left:8px;">Ángel David Serna Arboleda (TD)</td></tr>
+          <tr><td>7</td><td>35.697.511</td><td style="text-align:left;padding-left:8px;">Gloria Patricia Arboleda Martínez</td></tr>
+          <tr><td>8</td><td>11.708.257</td><td style="text-align:left;padding-left:8px;">Ostin Yairsson Serna Rivas</td></tr>
         </tbody>
       </table>
-
       <div class="fuec-qr-page2">
-        <div class="fuec-qr-frame">
-          <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=6&data=https%3A%2F%2Flerenteria22.github.io%2Fconsulta-fuec%2F" alt="QR FUEC">
-        </div>
+        <img class="fuec-qr-img" src="./qr-fuec.png" alt="QR FUEC">
         <div class="fuec-qr-caption">https://lerenteria22.github.io/consulta-fuec/</div>
       </div>
-
-      <div class="fuec-meta">
-        <span>Código: 06</span>
-        <span>Page 2 of 2</span>
-      </div>
+      <div class="fuec-meta"><span>Código: 06</span><span>Page 2 of 2</span></div>
     </div>
   </div>
-
 </body>
 </html>
